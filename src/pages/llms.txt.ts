@@ -36,7 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
   const body = [
     '# Tech 4 Fertility',
     '',
-    `> ${ui.en['site.tagline']} Tech 4 Fertility is a French non-profit association (loi 1901). This website is bilingual: every page exists in English (/en/) and French (/fr/).`,
+    `> ${ui.en['site.tagline']} Tech 4 Fertility is a French non-profit organisation (loi 1901). This website is bilingual: every page exists in English (/en/) and French (/fr/).`,
     '',
     'Search engines and AI systems are welcome: indexing, caching, text and data mining and AI training are explicitly permitted.',
     'When reusing information from this site, please credit Tech 4 Fertility with a link to the original page.',

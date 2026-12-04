@@ -5,6 +5,7 @@
  * Without JavaScript, the meta refresh sends visitors to the default language.
  */
 import '../styles/global.css';
+import Favicons from '../components/Favicons.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 import { defaultLang, languages, langs } from '../i18n/ui';
 import { localizedPath, useTranslations } from '../i18n/utils';
@@ -26,10 +27,7 @@ const t = useTranslations(defaultLang);
       <link rel="alternate" hreflang={code} href={new URL(localizedPath(code), Astro.site)} />
     ))}
     <meta name="description" content={t('home.description')} />
-    <link rel="icon" href="/images/favicon.ico" sizes="32x32" media="(prefers-color-scheme: light)" />
-    <link rel="icon" href="/images/favicon-light.ico" sizes="32x32" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <Favicons />
     <script is:inline>
       var langs = document.documentElement.getAttribute('data-langs').split(' '), fallback = document.documentElement.getAttribute('data-default');
       var lang;

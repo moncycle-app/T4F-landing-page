@@ -3,10 +3,11 @@ import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import logoSvg from '../../public/images/t4f-logo-light.svg?raw';
 
 /**
  * Renders a link preview image (og:image / twitter:image): 1200×630 JPEG under 300 KB.
- * Same design as the site's dark theme: Figtree, brand yellow, T4F logo, warm gradient.
+ * Same design as the site's dark theme: Shrikhand titles, Figtree text, brand yellow, T4F logo, warm gradient.
  * Content is centred so apps that crop to a square thumbnail keep the essentials.
  */
 
@@ -18,13 +19,11 @@ const MAX_BYTES = 300 * 1024;
 
 const colors = { accent: '#e3b607', bg: '#15130d', text: '#f2f0e8', muted: '#b5b0a1' };
 
-const logo =
-  'data:image/svg+xml;base64,' +
-  Buffer.from(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="48" fill="#e3b607"/>' +
-      '<path fill="#1f1c14" d="M92.1 343.8V205.3H41V168.2H183.5V205.3H132.3V343.8ZM354.6 343.8V168.2H471V205.3H395V239.2H456.5V276.1H395V343.8Z"/>' +
-      '<path fill="#5e4802" d="M268.8 343.8V313H186.7V280.6L263.5 168.2H306.9V278.6H335V313H306.9V343.8ZM227.1 278.6H268.8V217.6Z"/></svg>',
-  ).toString('base64');
+// Dark theme logo (public/images/t4f-logo-light.svg): light ink, yellow 4
+const logo = 'data:image/svg+xml;base64,' + Buffer.from(logoSvg).toString('base64');
+/** Logo size in the image (1131.2 × 693.88) */
+const LOGO_H = 80;
+const LOGO_W = Math.round((LOGO_H * 1131.2) / 693.88);
 
 export interface ImageContent {
   /** Small grey text next to the logo */
@@ -35,17 +34,23 @@ export interface ImageContent {
   tagline?: string;
 }
 
-// Satori reads static WOFF files (not the site's variable WOFF2): one file per weight
+// Satori reads static WOFF files (not the site's WOFF2): one file per weight
 const require = createRequire(import.meta.url);
-let fonts: Promise<{ name: string; data: Buffer; weight: 500 | 600 | 700 | 800 }[]> | undefined;
+type Font = { name: string; data: Buffer; weight: 400 | 500 | 600 | 700 | 800 };
+let fonts: Promise<Font[]> | undefined;
 function loadFonts() {
-  fonts ??= Promise.all(
-    ([500, 600, 700, 800] as const).map(async (weight) => ({
+  fonts ??= Promise.all([
+    ...([500, 600, 700, 800] as const).map(async (weight): Promise<Font> => ({
       name: 'Figtree',
       weight,
       data: await readFile(require.resolve(`@fontsource/figtree/files/figtree-latin-${weight}-normal.woff`)),
     })),
-  );
+    (async (): Promise<Font> => ({
+      name: 'Shrikhand',
+      weight: 400,
+      data: await readFile(require.resolve('@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff')),
+    }))(),
+  ]);
   return fonts;
 }
 
@@ -65,10 +70,10 @@ function headingSize(text: string): number {
 
 function tree({ badge, heading, tagline }: ImageContent): Node {
   const title = heading
-    ? h('div', { marginTop: 36, fontSize: headingSize(heading), fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.025em', textAlign: 'center', textWrap: 'balance', maxWidth: 1040, lineClamp: 4 }, heading)
-    : h('div', { display: 'flex', marginTop: 36, fontSize: 128, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.035em' }, [
+    ? h('div', { marginTop: 36, fontFamily: 'Shrikhand', fontSize: headingSize(heading), fontWeight: 400, lineHeight: 1.15, textAlign: 'center', textWrap: 'balance', maxWidth: 1040, lineClamp: 4 }, heading)
+    : h('div', { display: 'flex', marginTop: 36, fontFamily: 'Shrikhand', fontSize: 112, fontWeight: 400, lineHeight: 1.1 }, [
         h('span', {}, 'Tech'),
-        h('span', { color: colors.accent, padding: '0 38px 0 20px' }, '4'),
+        h('span', { color: colors.accent, padding: '0 26px' }, '4'),
         h('span', {}, 'Fertility'),
       ]);
 
@@ -89,7 +94,7 @@ function tree({ badge, heading, tagline }: ImageContent): Node {
     },
     [
       h('div', { display: 'flex', alignItems: 'center', gap: 24 }, [
-        h('img', { width: 88, height: 88 }, undefined, { src: logo, width: 88, height: 88 }),
+        h('img', { width: LOGO_W, height: LOGO_H }, undefined, { src: logo, width: LOGO_W, height: LOGO_H }),
         h('div', { fontSize: 28, fontWeight: 600, letterSpacing: '0.02em', color: colors.muted }, badge),
       ]),
       title,

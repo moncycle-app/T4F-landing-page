@@ -1,18 +1,18 @@
 ---
 title: Welcome to Tech 4 Fertility news
-description: "What you will find in this section: new releases, changes within the association, new feature announcements and more."
+description: "What you will find in this section: new releases, changes within the organisation, new feature announcements and more."
 pubDate: 2026-10-19
 translationKey: welcome
 draft: false
 ---
 
-Tech 4 Fertility is a French non-profit association **putting technology to work for natural family planning**. This section is where we will keep you up to date with what is happening, as it happens.
+Tech 4 Fertility is a French non-profit organisation **putting technology to work for natural family planning**. This section is where we will keep you up to date with what is happening, as it happens.
 
 ## What you will find here
 
 - **New releases** of our projects, starting with [moncycle.app](https://www.moncycle.app/), with what changes in practice for you;
 - **new feature announcements**, sometimes before they ship, so you know what is coming;
-- **changes within the association**: organisation, team, governance, new projects;
+- **changes within the organisation**: team, governance, new projects;
 - **write-ups of our events** and meetings;
 - **in-depth articles** on innovation in reproductive health.
 

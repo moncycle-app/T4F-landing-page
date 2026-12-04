@@ -32,9 +32,12 @@ How to write a news post (for non-developers) is explained in `README.md`.
 ```
 public/                       Copied as-is to dist/
   images/                     All images (favicons, logo, news images) → dist/images/
+                              Favicons are linked by components/Favicons.astro with a content hash (?v=…)
+                              t4f-logo.svg = dark ink (light backgrounds), t4f-logo-light.svg = light ink
 scripts/test-og.mjs           Checks the link preview tags and images of every page in dist/ (see "Link previews")
 src/
-  assets/fonts/               Figtree variable font (inlined into the CSS at build time)
+  assets/fonts/               Figtree variable font (text) and Shrikhand (h1/h2 titles, hero wordmark), self-hosted
+                              and inlined into the CSS at build time: never load fonts from a third party
   content.config.ts           "news" collection schema
   content/news/fr/*.md        French news posts
   content/news/en/*.md        English news posts
@@ -158,6 +161,8 @@ Markdown content…
 - The e-mail address never appears in clear text in the HTML: use the `ContactButton` component
   (defaults to the association address; pass `user`/`domain` for another one).
 - Colors: only through the CSS variables in `:root` (light and dark themes).
+- Typography: titles (`h1`, `h2`, the footer brand name, link preview headings) use Shrikhand (`--display`),
+  everything else, sub-headings (`h3`, `h4`) included, uses Figtree. Shrikhand has a single weight: never make it bold.
 - License: all rights reserved, see `LICENSE.md` (English + French). Information may be reused with a
   link to the source; search engines and AI systems are explicitly allowed. Keep `LICENSE.md`, the
   legal page, `public/robots.txt` and `src/pages/llms.txt.ts` consistent. The legal page renders `LICENSE.md`

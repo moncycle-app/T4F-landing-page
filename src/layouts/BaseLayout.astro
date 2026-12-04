@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Favicons from '../components/Favicons.astro';
 import LanguagePicker from '../components/LanguagePicker.astro';
 import ContactButton from '../components/ContactButton.astro';
 import PostalAddress from '../components/PostalAddress.astro';
@@ -56,10 +57,7 @@ const sectionLinks = sectionKeys.map((key) => ({
       <link rel="alternate" hreflang={code} href={new URL(alternates[code], Astro.site)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
-    <link rel="icon" href="/images/favicon.ico" sizes="32x32" media="(prefers-color-scheme: light)" />
-    <link rel="icon" href="/images/favicon-light.ico" sizes="32x32" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <Favicons />
     <link rel="alternate" type="application/rss+xml" title={`${t('news.title')} | ${t('site.title')}`} href={newsRssPath(lang)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <!-- Lets CSS collapse the mobile menu only when the script that opens it can run -->

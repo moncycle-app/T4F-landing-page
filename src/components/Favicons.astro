@@ -1,0 +1,20 @@
+---
+/**
+ * Favicons and home screen icon (files in public/images/).
+ * Browsers cache favicons for a long time, apart from the page: each URL carries a hash of the file
+ * (?v=…), so a new icon is fetched as soon as the file changes.
+ */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const url = (file: string) => {
+  const hash = createHash('sha256').update(readFileSync(join(process.cwd(), 'public', file))).digest('hex').slice(0, 8);
+  return `/${file}?v=${hash}`;
+};
+---
+
+<link rel="icon" href={url('images/favicon.ico')} sizes="32x32" media="(prefers-color-scheme: light)" />
+<link rel="icon" href={url('images/favicon-light.ico')} sizes="32x32" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/svg+xml" href={url('images/favicon.svg')} />
+<link rel="apple-touch-icon" href={url('images/apple-touch-icon.png')} />
