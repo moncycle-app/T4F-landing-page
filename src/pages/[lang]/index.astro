@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
 import AssociationSection from '../../components/AssociationSection.astro';
 import ProjectsSection from '../../components/ProjectsSection.astro';
 import TeamSection from '../../components/TeamSection.astro';
@@ -14,7 +15,7 @@ export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 
-// Sections in display order, numbered 01 → n; the enabled ones are set in `enabledSections` (ui.ts)
+// Sections in display order; the enabled ones are set in `enabledSections` (ui.ts)
 const allSections: [SectionKey, typeof AssociationSection][] = [
   ['association', AssociationSection],
   ['projects', ProjectsSection],
@@ -25,22 +26,25 @@ const allSections: [SectionKey, typeof AssociationSection][] = [
 const sections = allSections.filter(([key]) => enabledSections[key]).map(([, Section]) => Section);
 ---
 
-<BaseLayout lang={lang} title={t('home.title')} description={t('home.description')} mainClass="home">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <p class="badge"><span class="badge-dot" aria-hidden="true"></span>{t('site.badge')}</p>
-      <h1 id="hero-title">
-        <span class="sr-only">{t('site.title')}</span>
-        <span class="word" aria-hidden="true">Tech<span class="for"><span><span>for</span></span></span><span class="four"><span>4</span></span>Fertility</span>
-      </h1>
-      <p class="tagline">{t('site.tagline')}</p>
-      <p class="hero-actions">
-        <a class="btn btn-primary" href={sectionPath(lang, 'projects')}>{t('hero.ctaProjects')}</a>
+<BaseLayout lang={lang} title={t('home.title')} description={t('home.description')}>
+  <Cover size="home">
+    <h1>
+      <span class="sr-only">{t('site.title')}</span>
+      <span class="word" aria-hidden="true">
+        <span class="line">Tech<span class="for"><span><span>for</span></span></span><span class="four"><span>4</span></span></span>
+        <span class="line">Fertility</span>
+      </span>
+    </h1>
+    <p class="tagline">{t('site.tagline')}</p>
+    <Fragment slot="foot">
+      <p class="cover-actions">
+        <a class="btn" href={sectionPath(lang, 'projects')}>{t('hero.ctaProjects')}</a>
         {enabledSections.donate && <a class="btn btn-ghost" href={sectionPath(lang, 'donate')}>{t('hero.ctaDonate')}</a>}
       </p>
+      <p class="cover-note">{t('site.badge')}</p>
       <LatestNews lang={lang} />
-    </div>
-  </section>
+    </Fragment>
+  </Cover>
 
-  {sections.map((Section, i) => <Section lang={lang} index={i + 1} total={sections.length} />)}
+  {sections.map((Section) => <Section lang={lang} />)}
 </BaseLayout>

@@ -35,6 +35,11 @@ export function formatDate(date: Date, lang: Lang): string {
   });
 }
 
+/** Large titles: French punctuation (: ; ? ! ») never starts a line */
+export function keepPunctuation(text: string): string {
+  return text.replace(/ (?=[:;?!»])/g, '\u00a0');
+}
+
 /** getStaticPaths() params for pages under src/pages/[lang]/ */
 export function langStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));

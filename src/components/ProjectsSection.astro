@@ -5,10 +5,8 @@ import { useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
-  index: number;
-  total: number;
 }
-const { lang, index, total } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 type Localized<T = string> = Record<Lang, T>;
@@ -20,8 +18,8 @@ interface Project {
   status: 'live';
   baseline: Localized;
   description: Localized;
-  /** Key points, each with a decorative emoji (as on moncycle.app) */
-  points: { icon: string; title: Localized; text: Localized }[];
+  /** Key points */
+  points: { title: Localized; text: Localized }[];
 }
 
 /**
@@ -44,22 +42,18 @@ const projects: Project[] = [
     },
     points: [
       {
-        icon: '📋',
         title: { fr: 'Aucune prédiction', en: 'No predictions' },
         text: { fr: 'Le tableau montre seulement ce que vous avez saisi.', en: 'The chart only shows what you entered.' },
       },
       {
-        icon: '🚫',
         title: { fr: 'Gratuite, sans publicité', en: 'Free, no ads' },
         text: { fr: 'Ni pistage ni vente de données, financée par les dons.', en: 'No tracking, no data sales, funded by donations.' },
       },
       {
-        icon: '📍',
         title: { fr: 'Hébergée en France', en: 'Hosted in France' },
         text: { fr: 'Vos données ne quittent pas l’Union européenne.', en: 'Your data never leaves the European Union.' },
       },
       {
-        icon: '🧑‍💻',
         title: { fr: 'Open source', en: 'Open source' },
         text: { fr: 'Code public, sous licence AGPL-3.0-or-later.', en: 'Public code, under the AGPL-3.0-or-later licence.' },
       },
@@ -70,53 +64,45 @@ const projects: Project[] = [
 const statusLabel = { live: t('projects.status.live') };
 ---
 
-<section class="section section-projects" id={sectionIds[lang].projects} aria-labelledby="projects-title">
+<section class="section section-projects on-ink" id={sectionIds[lang].projects} aria-labelledby="projects-title">
   <div class="wrap">
-    <SectionHeading index={index} total={total} id="projects-title" title={t('projects.title')} lead={t('projects.lead')} />
+    <SectionHeading id="projects-title" title={t('projects.title')} lead={t('projects.lead')} />
 
-    <ul class="projects">
-      {projects.map((p) => (
-        <li class="project">
-          <div class="project-intro">
-            <div class="project-top">
-              <h3 class="project-name">{p.name}</h3>
-              <span class="status"><span class="status-dot" aria-hidden="true"></span>{statusLabel[p.status]}</span>
-            </div>
-            <p class="project-baseline">{p.baseline[lang]}</p>
+    {projects.map((p) => (
+      <article class="project">
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>{statusLabel[p.status]}</p>
+        <h3 class="project-name">{p.name}</h3>
+
+        <div class="project-intro">
+          <p class="project-baseline">{p.baseline[lang]}</p>
+          <div>
             <p class="project-desc">{p.description[lang]}</p>
-
             <p class="project-links">
-              <a class="btn btn-primary" href={p.url} target="_blank" rel="noopener">
+              <a class="btn" href={p.url} target="_blank" rel="noopener">
                 {t('projects.visit')} {p.name}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 <span class="sr-only">{t('a11y.newTab')}</span>
               </a>
               {p.sourceUrl && (
                 <a class="text-link" href={p.sourceUrl} target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
                   {t('projects.source')}
                   <span class="sr-only">{t('a11y.newTab')}</span>
                 </a>
               )}
             </p>
           </div>
+        </div>
 
-          <div class="project-points">
-            <h4 class="sr-only">{t('projects.keyPoints')}</h4>
-            <ul>
-              {p.points.map((point) => (
-                <li>
-                  <span class="point-icon" aria-hidden="true">{point.icon}</span>
-                  <span>
-                    <strong>{point.title[lang]}</strong>
-                    {point.text[lang]}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </li>
-      ))}
-    </ul>
+        <h4 class="sr-only">{t('projects.keyPoints')}</h4>
+        <ul class="cols" role="list">
+          {p.points.map((point) => (
+            <li>
+              <h5>{point.title[lang]}</h5>
+              <p>{point.text[lang]}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
   </div>
 </section>

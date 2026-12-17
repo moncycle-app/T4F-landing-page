@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Cover from '../../../components/Cover.astro';
 import { getPosts, newsPath, newsSegment, postSlug } from '../../../i18n/news';
-import { formatDate, useTranslations } from '../../../i18n/utils';
+import { formatDate, keepPunctuation, useTranslations } from '../../../i18n/utils';
 import { langs, type Lang } from '../../../i18n/ui';
 
 // The section name is translated: /en/news/, /fr/actualites/
@@ -16,22 +17,28 @@ const alternates = Object.fromEntries(langs.map((code) => [code, newsPath(code)]
 ---
 
 <BaseLayout lang={lang} title={`${t('news.title')} | Tech 4 Fertility`} description={t('news.description')} alternates={alternates}>
-  <h1 class="page-title">{t('news.title')}</h1>
-  <p class="lede">{t('news.description')}</p>
+  <Cover>
+    <h1>{t('news.title')}</h1>
+    <p class="tagline">{t('news.description')}</p>
+  </Cover>
 
-  {posts.length === 0 ? (
-    <p class="meta">{t('news.empty')}</p>
-  ) : (
-    <ul class="posts">
-      {posts.map((post) => (
-        <li>
-          <a class="post-card" href={newsPath(lang, postSlug(post))}>
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
-            <h2>{post.data.title}</h2>
-            <p>{post.data.description}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
+  <div class="wrap page">
+    {posts.length === 0 ? (
+      <p>{t('news.empty')}</p>
+    ) : (
+      <ul class="rows" role="list">
+        {posts.map((post) => (
+          <li>
+            <a class="post" href={newsPath(lang, postSlug(post))}>
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+              <div>
+                <h2>{keepPunctuation(post.data.title)}</h2>
+                <p>{post.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
 </BaseLayout>

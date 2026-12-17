@@ -1,0 +1,15 @@
+---
+/**
+ * The site's symbol: a cycle chart rolled into a circle, one bar per day, around a solid core.
+ * Purely decorative. The bars grow in one after the other on load and the dial turns with the scroll
+ * (both in global.css, off with prefers-reduced-motion). Geometry shared with the link previews.
+ */
+import { CORE_RADIUS, STROKE, VIEW_BOX, dialBars } from '../social/dial';
+---
+
+<svg class="dial" viewBox={VIEW_BOX} aria-hidden="true" focusable="false">
+  <circle r={CORE_RADIUS} />
+  {dialBars.map((bar, i) => (
+    <line x1={bar.x1} y1={bar.y1} x2={bar.x2} y2={bar.y2} stroke-width={STROKE} pathLength="1" style={`--day:${i}`} />
+  ))}
+</svg>

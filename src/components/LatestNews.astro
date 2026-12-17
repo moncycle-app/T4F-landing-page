@@ -25,10 +25,8 @@ const expires = post && new Date(post.data.pubDate.valueOf() + DAYS_SHOWN * 24 *
 {post && expires && expires > new Date() && (
   <a class="news-banner" href={newsPath(lang, postSlug(post))} data-expires={expires.toISOString()} hidden>
     <span class="news-badge">{t('news.new')}</span>
-    <span class="news-banner-text">
-      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
-      <span class="news-banner-title">{post.data.title}</span>
-    </span>
+    <span class="news-banner-title">{post.data.title}</span>
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
     <span class="news-banner-more">
       <span class="news-banner-more-label">{t('news.readMore')}</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

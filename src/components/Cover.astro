@@ -1,0 +1,21 @@
+---
+/**
+ * Yellow cover opening every page: the title sits at the bottom left, the dial at the top right.
+ * Default slot: title and introduction. "foot" slot: optional full-width row at the bottom.
+ */
+import Dial from './Dial.astro';
+
+interface Props {
+  /** "home": full screen; "page" (default): shorter; "post": shorter, with a smaller title (long titles) */
+  size?: 'home' | 'page' | 'post';
+}
+const { size = 'page' } = Astro.props;
+---
+
+<div class={`cover cover-${size} on-yellow`}>
+  <div class="wrap">
+    <div class="cover-text"><slot /></div>
+    <Dial />
+    {Astro.slots.has('foot') && <div class="cover-foot"><slot name="foot" /></div>}
+  </div>
+</div>

@@ -5,18 +5,21 @@
  * elsewhere (or without JavaScript) it shows both languages.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Cover from '../components/Cover.astro';
 import { defaultLang, langs } from '../i18n/ui';
 import { localizedPath, useTranslations } from '../i18n/utils';
 ---
 
-<BaseLayout lang={defaultLang} title="Page not found / Page introuvable | Tech 4 Fertility" description="Page not found / Page introuvable" alternates={{ fr: '/fr/', en: '/en/' }} mainClass="center" noindex>
-  <h1 class="page-title">404</h1>
-  {langs.map((code) => <p class="lede" lang={code}>{useTranslations(code)('notFound.text')}</p>)}
-  <div class="hero-actions">
-    {langs.map((code) => (
-      <a class="btn btn-primary" lang={code} href={localizedPath(code)}>{useTranslations(code)('notFound.back')}</a>
-    ))}
-  </div>
+<BaseLayout lang={defaultLang} title="Page not found / Page introuvable | Tech 4 Fertility" description="Page not found / Page introuvable" alternates={{ fr: '/fr/', en: '/en/' }} noindex>
+  <Cover size="home">
+    <h1>404</h1>
+    {langs.map((code) => <p class="tagline" lang={code}>{useTranslations(code)('notFound.text')}</p>)}
+    <p class="cover-actions" slot="foot">
+      {langs.map((code) => (
+        <a class="btn" lang={code} href={localizedPath(code)}>{useTranslations(code)('notFound.back')}</a>
+      ))}
+    </p>
+  </Cover>
   <script is:inline define:vars={{ langs }}>
     var lang = location.pathname.split('/')[1];
     if (langs.indexOf(lang) >= 0) {

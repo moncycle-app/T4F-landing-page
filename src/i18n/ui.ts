@@ -18,7 +18,7 @@ export type SectionKey = keyof (typeof sectionIds)[typeof defaultLang];
 
 /**
  * Home page sections shown on the site. Set a section to `true` to bring it back: the page, the header,
- * the footer, the hero buttons and the section numbering all follow.
+ * the footer and the cover buttons all follow.
  */
 export const enabledSections: Record<SectionKey, boolean> = {
   association: true,

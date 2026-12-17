@@ -1,8 +1,9 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Cover from '../../../components/Cover.astro';
 import { getPosts, newsPath, newsSegment, postLang, postSlug, type NewsPost } from '../../../i18n/news';
-import { formatDate, useTranslations } from '../../../i18n/utils';
+import { formatDate, keepPunctuation, useTranslations } from '../../../i18n/utils';
 import { langs, type Lang } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
@@ -34,17 +35,21 @@ const { title, description, pubDate, updatedDate } = post.data;
 
 <BaseLayout lang={lang} title={`${title} | Tech 4 Fertility`} description={description} alternates={alternates}>
   <article>
-    <a class="back" href={newsPath(lang)}>{t('news.back')}</a>
-    <h1 class="page-title">{title}</h1>
-    <p class="lede">{description}</p>
-    <p class="meta">
-      <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
-      {updatedDate && (
-        <> · {t('news.updated')} <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time></>
-      )}
-    </p>
-    <div class="prose">
-      <Content />
+    <Cover size="post">
+      <a class="back" href={newsPath(lang)}>{t('news.back')}</a>
+      <h1>{keepPunctuation(title)}</h1>
+      <p class="meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+        {updatedDate && (
+          <> · {t('news.updated')} <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time></>
+        )}
+      </p>
+    </Cover>
+    <div class="wrap page">
+      <div class="prose">
+        <p class="lede">{description}</p>
+        <Content />
+      </div>
     </div>
     <dialog class="lightbox" aria-label={t('news.closeImage')}>
       <button type="button" class="lightbox-close" aria-label={t('news.closeImage')}>×</button>

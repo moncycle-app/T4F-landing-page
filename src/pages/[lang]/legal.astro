@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
 import ContactButton from '../../components/ContactButton.astro';
 import PostalAddress from '../../components/PostalAddress.astro';
 import { compiledContent as licenseHtml } from '../../../LICENSE.md';
@@ -37,69 +38,73 @@ const note = t('legal.translationNote');
 ---
 
 <BaseLayout lang={lang} title={t('legal.title')} description={t('legal.description')}>
-  <h1 class="page-title">{t('legal.heading')}</h1>
-  {note && <p class="lede">{note}</p>}
+  <Cover>
+    <h1>{t('legal.heading')}</h1>
+    {note && <p class="tagline">{note}</p>}
+  </Cover>
 
-  <div class="prose legal">
-    <h2>{t('legal.publisher.title')}</h2>
-    <p>{t('legal.publisher.text')}</p>
-    <dl class="legal-list">
-      {publisher.map((row) => (
+  <div class="wrap page">
+    <div class="prose legal">
+      <h2>{t('legal.publisher.title')}</h2>
+      <p>{t('legal.publisher.text')}</p>
+      <dl class="legal-list">
+        {publisher.map((row) => (
+          <div>
+            <dt>{row.label}</dt>
+            <dd>{row.address ? <PostalAddress from={1} inline /> : row.value}</dd>
+          </div>
+        ))}
         <div>
-          <dt>{row.label}</dt>
-          <dd>{row.address ? <PostalAddress from={1} inline /> : row.value}</dd>
+          <dt>{t('legal.publisher.contact')}</dt>
+          <dd><ContactButton /></dd>
         </div>
-      ))}
-      <div>
-        <dt>{t('legal.publisher.contact')}</dt>
-        <dd><ContactButton variant="link" /></dd>
-      </div>
-    </dl>
+      </dl>
 
-    <h2>{t('legal.statutes.title')}</h2>
-    <blockquote>
-      <p>{t('legal.object.1')}</p>
-      <p>{t('legal.object.2')}</p>
-      <p>{t('legal.object.3')}</p>
-    </blockquote>
-    {t('assoc.translationNote') && <p class="meta">{t('assoc.translationNote')}</p>}
+      <h2>{t('legal.statutes.title')}</h2>
+      <blockquote>
+        <p>{t('legal.object.1')}</p>
+        <p>{t('legal.object.2')}</p>
+        <p>{t('legal.object.3')}</p>
+      </blockquote>
+      {t('assoc.translationNote') && <p class="meta">{t('assoc.translationNote')}</p>}
 
-    <h2>{t('legal.independence.title')}</h2>
-    <p>{t('legal.independence.text')}</p>
-    <p>{t('legal.independence.methods')}</p>
+      <h2>{t('legal.independence.title')}</h2>
+      <p>{t('legal.independence.text')}</p>
+      <p>{t('legal.independence.methods')}</p>
 
-    <h2>{t('legal.tax.title')}</h2>
-    <ul>
-      <li>{t('legal.tax.vat')}</li>
-      <li>{t('legal.tax.generalInterest')}</li>
-    </ul>
+      <h2>{t('legal.tax.title')}</h2>
+      <ul>
+        <li>{t('legal.tax.vat')}</li>
+        <li>{t('legal.tax.generalInterest')}</li>
+      </ul>
 
-    <h2>{t('legal.host.title')}</h2>
-    <address>
-      GitHub, Inc.<br />
-      88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, {t('legal.host.country')}<br />
-      {t('legal.host.phone')} <a href="tel:+14157354488">+1 415 735 4488</a><br />
-      <a href="https://pages.github.com" target="_blank" rel="noopener">https://pages.github.com<span class="sr-only"> {t('a11y.newTab')}</span></a>
-    </address>
+      <h2>{t('legal.host.title')}</h2>
+      <address>
+        GitHub, Inc.<br />
+        88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, {t('legal.host.country')}<br />
+        {t('legal.host.phone')} <a href="tel:+14157354488">+1 415 735 4488</a><br />
+        <a href="https://pages.github.com" target="_blank" rel="noopener">https://pages.github.com<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      </address>
 
-    <h2>{t('legal.ip.title')}</h2>
-    <Fragment set:html={license} />
-    <p>{t('legal.ip.projects')}</p>
+      <h2>{t('legal.ip.title')}</h2>
+      <Fragment set:html={license} />
+      <p>{t('legal.ip.projects')}</p>
 
-    <h2>{t('legal.privacy.title')}</h2>
-    <p>{t('legal.privacy.none')} {t('legal.privacy.lang')}</p>
-    <p>
-      {t('legal.privacy.host')}{' '}
-      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">{t('legal.privacy.hostLink')}<span class="sr-only"> {t('a11y.newTab')}</span></a>.
-    </p>
-    <p>{t('legal.privacy.contact')} <ContactButton variant="link" /></p>
-    <p>{t('legal.privacy.projects')}</p>
+      <h2>{t('legal.privacy.title')}</h2>
+      <p>{t('legal.privacy.none')} {t('legal.privacy.lang')}</p>
+      <p>
+        {t('legal.privacy.host')}{' '}
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">{t('legal.privacy.hostLink')}<span class="sr-only"> {t('a11y.newTab')}</span></a>.
+      </p>
+      <p>{t('legal.privacy.contact')} <ContactButton /></p>
+      <p>{t('legal.privacy.projects')}</p>
 
-    <h2>{t('legal.tos.title')}</h2>
-    <p>{t('legal.tos.text')}</p>
-    <ul>
-      <li><a href={links.moncycleTosFr} target="_blank" rel="noopener">{t('legal.tos.fr')}<span class="sr-only"> {t('a11y.newTab')}</span></a></li>
-      <li><a href={links.moncycleTosEn} target="_blank" rel="noopener">{t('legal.tos.en')}<span class="sr-only"> {t('a11y.newTab')}</span></a></li>
-    </ul>
+      <h2>{t('legal.tos.title')}</h2>
+      <p>{t('legal.tos.text')}</p>
+      <ul>
+        <li><a href={links.moncycleTosFr} target="_blank" rel="noopener">{t('legal.tos.fr')}<span class="sr-only"> {t('a11y.newTab')}</span></a></li>
+        <li><a href={links.moncycleTosEn} target="_blank" rel="noopener">{t('legal.tos.en')}<span class="sr-only"> {t('a11y.newTab')}</span></a></li>
+      </ul>
+    </div>
   </div>
 </BaseLayout>

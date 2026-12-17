@@ -3,12 +3,14 @@ import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
-import logoSvg from '../../public/images/t4f-logo-light.svg?raw';
+import logoSvg from '../../public/images/t4f-logo.svg?raw';
+import { dialSvg } from './dial';
 
 /**
  * Renders a link preview image (og:image / twitter:image): 1200×630 JPEG under 300 KB.
- * Same design as the site's dark theme: Shrikhand titles, Figtree text, brand yellow, T4F logo, warm gradient.
- * Content is centred so apps that crop to a square thumbnail keep the essentials.
+ * Same design as the site's covers: flat brand yellow, Shrikhand titles and Figtree text in ink, white 4 and dial.
+ * Content is centred so apps that crop to a square thumbnail keep the essentials; the dial, cut by the corner, is
+ * decorative and may disappear in the crop.
  */
 
 export const WIDTH = 1200;
@@ -17,16 +19,19 @@ export const HEIGHT = 630;
 const TARGET_BYTES = 200 * 1024;
 const MAX_BYTES = 300 * 1024;
 
-const colors = { accent: '#e3b607', bg: '#15130d', text: '#f2f0e8', muted: '#b5b0a1' };
+const colors = { bg: '#e3b607', text: '#16140d', muted: '#453a0c', four: '#ffffff' };
 
-// Dark theme logo (public/images/t4f-logo-light.svg): light ink, yellow 4
-const logo = 'data:image/svg+xml;base64,' + Buffer.from(logoSvg).toString('base64');
+const dataUri = (svg: string) => 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+// Logo as on the yellow covers: dark ink, and the yellow 4 turned white
+const logo = dataUri(logoSvg.replace(/#e3b604/gi, colors.four));
+const dial = dataUri(dialSvg('#ffffff'));
+const DIAL = 560;
 /** Logo size in the image (1131.2 × 693.88) */
 const LOGO_H = 80;
 const LOGO_W = Math.round((LOGO_H * 1131.2) / 693.88);
 
 export interface ImageContent {
-  /** Small grey text next to the logo */
+  /** Small text next to the logo */
   badge: string;
   /** Large heading. Without it: "Tech 4 Fertility" in the brand style. */
   heading?: string;
@@ -73,7 +78,7 @@ function tree({ badge, heading, tagline }: ImageContent): Node {
     ? h('div', { marginTop: 36, fontFamily: 'Shrikhand', fontSize: headingSize(heading), fontWeight: 400, lineHeight: 1.15, textAlign: 'center', textWrap: 'balance', maxWidth: 1040, lineClamp: 4 }, heading)
     : h('div', { display: 'flex', marginTop: 36, fontFamily: 'Shrikhand', fontSize: 112, fontWeight: 400, lineHeight: 1.1 }, [
         h('span', {}, 'Tech'),
-        h('span', { color: colors.accent, padding: '0 26px' }, '4'),
+        h('span', { color: colors.four, padding: '0 26px' }, '4'),
         h('span', {}, 'Fertility'),
       ]);
 
@@ -88,11 +93,11 @@ function tree({ badge, heading, tagline }: ImageContent): Node {
       justifyContent: 'center',
       // No padding (Satori would add it to the width): the 80px side margins come from each block's maxWidth
       backgroundColor: colors.bg,
-      backgroundImage: 'radial-gradient(circle at 100% 100%, rgba(227, 182, 7, 0.2), rgba(227, 182, 7, 0) 55%)',
       color: colors.text,
       fontFamily: 'Figtree',
     },
     [
+      h('img', { position: 'absolute', right: -DIAL / 2, bottom: -DIAL / 2, width: DIAL, height: DIAL }, undefined, { src: dial, width: DIAL, height: DIAL }),
       h('div', { display: 'flex', alignItems: 'center', gap: 24 }, [
         h('img', { width: LOGO_W, height: LOGO_H }, undefined, { src: logo, width: LOGO_W, height: LOGO_H }),
         h('div', { fontSize: 28, fontWeight: 600, letterSpacing: '0.02em', color: colors.muted }, badge),
@@ -102,7 +107,7 @@ function tree({ badge, heading, tagline }: ImageContent): Node {
         ? h('div', { marginTop: 32, maxWidth: 940, fontSize: 44, fontWeight: 500, lineHeight: 1.22, textAlign: 'center', textWrap: 'balance' }, tagline)
         : null,
       // Kept clear of the 15px X crops at the top and bottom (2:1 card)
-      h('div', { position: 'absolute', bottom: 48, fontSize: 30, fontWeight: 700, color: colors.accent }, 'tech4fertility.org'),
+      h('div', { position: 'absolute', bottom: 48, fontSize: 30, fontWeight: 700 }, 'tech4fertility.org'),
     ].filter(Boolean),
   );
 }

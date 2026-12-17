@@ -5,10 +5,8 @@ import { useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
-  index: number;
-  total: number;
 }
-const { lang, index, total } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 type Localized = Record<Lang, string>;
@@ -19,8 +17,6 @@ interface Member {
   lastName: string;
   role: Localized;
   job?: Localized;
-  /** Optional photo in public/images/ (e.g. /images/team/jean.jpg); initials are shown otherwise */
-  photo?: string;
   links: { network: Network; url: string; handle?: string }[];
 }
 
@@ -76,24 +72,22 @@ const members: Member[] = [
     links: [{ network: 'linkedin', url: 'https://www.linkedin.com/in/tanguy-lepoutre/' }],
   },
 ];
-
 ---
 
 <section class="section section-team" id={sectionIds[lang].team} aria-labelledby="team-title">
-  <div class="wrap">
-    <SectionHeading index={index} total={total} id="team-title" title={t('team.title')} lead={t('team.lead')} />
+  <div class="wrap split">
+    <SectionHeading id="team-title" title={t('team.title')} lead={t('team.lead')} />
 
-    <ul class="team">
+    <ul class="rows" role="list">
       {members.map((m) => {
         const name = `${m.firstName} ${m.lastName}`;
         return (
           <li class="member">
-            <div class="avatar" aria-hidden="true">
-              {m.photo ? <img src={m.photo} alt="" width="88" height="88" loading="lazy" /> : <span>{m.firstName[0]}{m.lastName.split(" ").at(-1)![0]}</span>}
-            </div>
             <h3>{name}</h3>
-            <p class="member-role">{m.role[lang]}</p>
-            {m.job && <p class="member-job">{m.job[lang]}</p>}
+            <div>
+              <p class="member-role">{m.role[lang]}</p>
+              {m.job && <p class="member-job">{m.job[lang]}</p>}
+            </div>
             {m.links.length > 0 && (
               <ul class="socials" aria-label={`${t('team.links')} – ${name}`}>
                 {m.links.map((l) => {

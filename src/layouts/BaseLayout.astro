@@ -4,7 +4,6 @@ import Logo from '../components/Logo.astro';
 import Favicons from '../components/Favicons.astro';
 import LanguagePicker from '../components/LanguagePicker.astro';
 import ContactButton from '../components/ContactButton.astro';
-import PostalAddress from '../components/PostalAddress.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 import { enabledSections, langs, links, sectionKeys, type Lang, type UiKey } from '../i18n/ui';
 import { localizedPath, sectionPath, useTranslations } from '../i18n/utils';
@@ -16,13 +15,11 @@ interface Props {
   description: string;
   /** Page URL in each language. Default: same path with the language prefix swapped. */
   alternates?: Partial<Record<Lang, string>>;
-  /** Class added to <main> */
-  mainClass?: string;
   /** Asks search engines not to index the page */
   noindex?: boolean;
 }
 
-const { lang, title, description, alternates: custom = {}, mainClass, noindex } = Astro.props;
+const { lang, title, description, alternates: custom = {}, noindex } = Astro.props;
 const t = useTranslations(lang);
 
 const path = Astro.url.pathname;
@@ -32,12 +29,18 @@ const alternates = Object.fromEntries(
 const canonical = new URL(path, Astro.site);
 const section = path.split('/')[2] ?? '';
 
-// Home page sections, linked from the header and the footer
+// Header and footer links: home page sections, then the news, with contact last
 const sectionLinks = sectionKeys.map((key) => ({
-  key,
+  key: key as string,
   href: sectionPath(lang, key),
   label: t(`nav.${key}` as UiKey),
+  current: false,
 }));
+const navLinks = [
+  ...sectionLinks.filter((link) => link.key !== 'contact'),
+  { key: 'news', href: newsPath(lang), label: t('nav.news'), current: section === newsSegment[lang] },
+  ...sectionLinks.filter((link) => link.key === 'contact'),
+];
 ---
 
 <!doctype html>
@@ -49,8 +52,7 @@ const sectionLinks = sectionKeys.map((key) => ({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15130d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e3b607" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {langs.map((code) => (
@@ -70,10 +72,9 @@ const sectionLinks = sectionKeys.map((key) => ({
           <Logo />
         </a>
         <nav class="nav" id="site-nav" aria-label={t('nav.main')}>
-          {sectionLinks.map((link) => (
-            <a href={link.href} class:list={{ 'nav-donate': link.key === 'donate' }}>{link.label}</a>
+          {navLinks.map((link) => (
+            <a href={link.href} class={`nav-${link.key}`} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
           ))}
-          <a href={newsPath(lang)} aria-current={section === newsSegment[lang] ? 'page' : undefined}>{t('nav.news')}</a>
         </nav>
         <LanguagePicker lang={lang} alternates={alternates} />
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -83,20 +84,18 @@ const sectionLinks = sectionKeys.map((key) => ({
       </div>
     </header>
 
-    <main class={mainClass}>
-      <div class="wrap">
-        <slot />
-      </div>
+    <main>
+      <slot />
     </main>
 
-    <footer class="foot">
+    <footer class="foot on-ink">
       <div class="wrap">
         <div class="foot-cols">
           <div class="foot-brand">
-            <p class="foot-name"><Logo /> {t('site.title')}</p>
+            <Logo />
             <p>{t('site.tagline')}</p>
             {enabledSections.donate && (
-              <a class="foot-donate" href={links.helloAsso} target="_blank" rel="noopener">
+              <a class="btn" href={links.helloAsso} target="_blank" rel="noopener">
                 {t('nav.donate')}<span class="sr-only"> {t('a11y.newTab')}</span>
               </a>
             )}
@@ -105,8 +104,7 @@ const sectionLinks = sectionKeys.map((key) => ({
           <nav class="foot-col" aria-labelledby="foot-nav-title">
             <h2 id="foot-nav-title">{t('footer.nav')}</h2>
             <ul>
-              {sectionLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-              <li><a href={newsPath(lang)}>{t('nav.news')}</a></li>
+              {navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
             </ul>
           </nav>
 
@@ -120,8 +118,7 @@ const sectionLinks = sectionKeys.map((key) => ({
           <div class="foot-col">
             <h2>{t('footer.contact')}</h2>
             <ul>
-              <li><ContactButton variant="link" /></li>
-              <li><PostalAddress from={1} to={3} /></li>
+              <li><ContactButton /></li>
             </ul>
           </div>
         </div>
@@ -155,6 +152,14 @@ const sectionLinks = sectionKeys.map((key) => ({
           }
         });
         matchMedia('(min-width: 960px)').addEventListener('change', () => setOpen(false));
+      }
+
+      // The header is yellow over the cover, then takes the page colour (without JavaScript it stays yellow)
+      const cover = document.querySelector('.cover');
+      if (header && cover) {
+        new IntersectionObserver(([entry]) => header.classList.toggle('past', !entry.isIntersecting), {
+          rootMargin: `-${header.offsetHeight + 1}px 0px 0px`,
+        }).observe(cover);
       }
     </script>
   </body>

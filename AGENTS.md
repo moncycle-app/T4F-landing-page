@@ -36,7 +36,7 @@ public/                       Copied as-is to dist/
                               t4f-logo.svg = dark ink (light backgrounds), t4f-logo-light.svg = light ink
 scripts/test-og.mjs           Checks the link preview tags and images of every page in dist/ (see "Link previews")
 src/
-  assets/fonts/               Figtree variable font (text) and Shrikhand (h1/h2 titles, hero wordmark), self-hosted
+  assets/fonts/               Figtree variable font (text) and Shrikhand (h1/h2 titles, big numbers), self-hosted
                               and inlined into the CSS at build time: never load fonts from a third party
   content.config.ts           "news" collection schema
   content/news/fr/*.md        French news posts
@@ -44,9 +44,11 @@ src/
   i18n/ui.ts                  Languages, UI strings (fr/en), home section anchors, shared external links
   i18n/utils.ts               Helpers: useTranslations, localizedPath, formatDate…
   i18n/news.ts                News helpers: newsSegment, newsPath, getPosts, postLang, postSlug
-  social/                     Link preview images: list of page images (images.ts), renderer (render.ts)
+  social/                     Link preview images: list of page images (images.ts), renderer (render.ts),
+                              dial geometry (dial.ts, shared with components/Dial.astro)
   layouts/BaseLayout.astro    <head> (SEO, hreflang), header, footer
-  components/                 Logo, language picker, anti-spam e-mail button, home page sections
+  components/                 Logo, language picker, anti-spam e-mail link, yellow cover (Cover.astro) with its
+                              symbol (Dial.astro), home page sections
                               (*Section.astro: projects and team members are data arrays inside)
   pages/index.astro           Root "/": redirects to /fr/ or /en/ (saved choice > browser > English)
   pages/[lang]/index.astro    Home page: hero + association, projects, team, donate, contact sections
@@ -55,7 +57,7 @@ src/
   pages/[lang]/[news]/        News list and post page (/en/news/…, /fr/actualites/…)
   pages/404.astro             Bilingual error page (server's 404); under /fr/ or /en/ it swaps itself for
                               pages/[lang]/404.astro, the page in that language
-  styles/global.css           Global styles (color variables, light/dark theme)
+  styles/global.css           Global styles (color variables, light/dark theme, surfaces, animations)
 ```
 
 ## Build output
@@ -79,7 +81,7 @@ src/
   The content is centred and kept clear of the top and bottom edges (X crops to 2:1, some apps to a square).
 - `og:title` is the page `<title>` without its " | Tech 4 Fertility" suffix (the name is in `og:site_name`).
 
-The images are rendered at build time (`satori` → `@resvg/resvg-js` → `sharp`) in the site's dark theme by
+The images are rendered at build time (`satori` → `@resvg/resvg-js` → `sharp`) in the style of the site's covers (flat yellow) by
 `src/social/render.ts`, and served by `src/pages/images/og/[image].jpg.ts` as `/images/og/<page>.<hash>.jpg`.
 `src/social/images.ts` lists them: each language's home page (`social.badge` + `site.tagline`), news list and legal page,
 and every news post (title + date, automatic). Other pages (404…) use their language's home page image; when
@@ -160,9 +162,14 @@ Markdown content…
 - Accessibility: keep the `aria-*` attributes, visible focus styles and `prefers-reduced-motion` support.
 - The e-mail address never appears in clear text in the HTML: use the `ContactButton` component
   (defaults to the association address; pass `user`/`domain` for another one).
-- Colors: only through the CSS variables in `:root` (light and dark themes).
-- Typography: titles (`h1`, `h2`, the footer brand name, link preview headings) use Shrikhand (`--display`),
-  everything else, sub-headings (`h3`, `h4`) included, uses Figtree. Shrikhand has a single weight: never make it bold.
+- Design: flat colors, no shadows, gradients or boxes; full-width color bands, thick rules and large type.
+  Every page opens with `<Cover>` (yellow). Less is more: don't add icons or decorations.
+- Colors: only through the CSS variables (light and dark themes). A surface is set with a class that redefines
+  them: the page, `.on-yellow` or `.on-ink`. Yellow is not used for text on the light page (contrast).
+- Scroll and load animations are CSS only, must never hide text, and stop with `prefers-reduced-motion`.
+- Typography: titles (`h1`, `h2`, link preview headings) and the numbers of the four lines of action use
+  Shrikhand (`--display`); everything else, news list and footer headings included, uses Figtree.
+  Shrikhand has a single weight: never make it bold.
 - License: all rights reserved, see `LICENSE.md` (English + French). Information may be reused with a
   link to the source; search engines and AI systems are explicitly allowed. Keep `LICENSE.md`, the
   legal page, `public/robots.txt` and `src/pages/llms.txt.ts` consistent. The legal page renders `LICENSE.md`
