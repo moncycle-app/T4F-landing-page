@@ -3,7 +3,7 @@ title: "moncycle.app is coming to iPhone and Android: we are looking for testers
 description: "The moncycle.app iPhone and Android apps are entering testing. We are looking for volunteers to use them every day and share their feedback with the team."
 pubDate: 2026-12-17
 translationKey: mobile-apps-beta-testers
-draft: true
+draft: false
 ---
 
 If you have visited the moncycle.app website recently, you may have read that iPhone and Android apps were "in preparation". They are now ready for testing. Before we publish them on the App Store and Google Play, we want to put them in hands other than ours.
@@ -19,6 +19,8 @@ The apps work, but they still need some finishing work. Some screens probably ne
 It is also an opportunity to talk with the team that builds moncycle.app: Arnaud and Jean on iPhone, Yves on Android. Your feedback goes straight to the people writing the code, and we discuss it with you.
 
 ## What it involves
+
+**Please note:** at the time of writing, the testing group and the WhatsApp groups are in French only.
 
 Taking part in the test requires regular commitment. In practice, we ask you to:
 
@@ -46,12 +48,31 @@ We will go through all these steps together during the kick-off call, so no tech
 
 Both groups, one for iPhone and one for Android, are part of the moncycle.app WhatsApp community.
 
+## Back up your data first
+
+Testing is always risky. These are test versions, and a bug could cause data to be lost or altered. Before you do anything else, back up your data:
+
+1. Open *Réglages* (settings), then *Mes données* (the app is in French, so the button names are given in French).
+2. Export all your cycles in **NFP** format.
+3. Keep the file somewhere safe, outside the app (on your computer or in your cloud storage).
+
+Do this before you install the test app. If something goes wrong, the file lets you restore your cycles.
+
 ## How to take part
 
 Join the group that matches your phone. We will then contact you to arrange the kick-off call and send your invitation.
 
-- [Join the iPhone group](WHATSAPP_IOS_LINK)
-- [Join the Android group](WHATSAPP_ANDROID_LINK)
+### iPhone
+
+**[📲 Click here to join the iPhone group on WhatsApp](https://chat.whatsapp.com/CQefOdtDLCEJMgAzCOCCyL)**, or scan this QR code with your phone’s camera:
+
+![QR code to join the moncycle.app iPhone testers WhatsApp group](/images/news/whatsapp-iphone-group-qr.svg "xs")
+
+### Android
+
+**[📲 Click here to join the Android group on WhatsApp](https://chat.whatsapp.com/IAcCk02yHSoFLSaN3ee5uG)**, or scan this QR code with your phone’s camera:
+
+![QR code to join the moncycle.app Android testers WhatsApp group](/images/news/whatsapp-android-group-qr.svg "xs")
 
 If you use an iPhone and your partner uses an Android phone, you can join both groups: that way we can test both versions side by side.
 

@@ -3,7 +3,7 @@ title: "moncycle.app arrive sur iPhone et Android: nous avons besoin de vous pou
 description: "Les applications iPhone et Android de moncycle.app entrent en phase de test. Nous cherchons des volontaires pour les utiliser au quotidien et nous faire part de leurs retours."
 pubDate: 2026-12-17
 translationKey: mobile-apps-beta-testers
-draft: true
+draft: false
 ---
 
 Si vous avez consulté le site de moncycle.app ces derniers temps, vous avez peut-être lu que des applications iPhone et Android étaient « en préparation ». Elles sont désormais prêtes à être testées. Avant de les publier sur l’App Store et sur Google Play, nous souhaitons les mettre entre d’autres mains que les nôtres.
@@ -46,12 +46,31 @@ Toutes ces étapes seront reprises ensemble lors de la visioconférence: aucune 
 
 Les deux groupes, l’un pour iPhone, l’autre pour Android, font partie de la communauté WhatsApp de moncycle.app.
 
+## Sauvegardez d’abord vos données
+
+Tester comporte toujours un risque. Ce sont des versions de test, et un bug peut entraîner la perte ou l’altération de données. Avant toute chose, sauvegardez vos données :
+
+1. Ouvrez *Réglages*, puis *Mes données*.
+2. Exportez tous vos cycles au format **NFP**.
+3. Conservez le fichier en lieu sûr, en dehors de l’application (sur votre ordinateur ou dans votre espace de stockage en ligne).
+
+Faites-le avant d’installer l’application de test. Si quelque chose tourne mal, ce fichier vous permettra de retrouver vos cycles.
+
 ## Comment participer
 
 Rejoignez le groupe correspondant à votre téléphone. Nous vous recontacterons ensuite pour organiser la visioconférence de démarrage et vous envoyer l’invitation.
 
-- [Rejoindre le groupe iPhone](WHATSAPP_IOS_LINK)
-- [Rejoindre le groupe Android](WHATSAPP_ANDROID_LINK)
+### iPhone
+
+**[📲 Cliquez ici pour rejoindre le groupe iPhone sur WhatsApp](https://chat.whatsapp.com/CQefOdtDLCEJMgAzCOCCyL)**, ou scannez ce QR code avec l’appareil photo de votre téléphone :
+
+![QR code pour rejoindre le groupe WhatsApp des testeurs iPhone de moncycle.app](/images/news/whatsapp-iphone-group-qr.svg "xs")
+
+### Android
+
+**[📲 Cliquez ici pour rejoindre le groupe Android sur WhatsApp](https://chat.whatsapp.com/IAcCk02yHSoFLSaN3ee5uG)**, ou scannez ce QR code avec l’appareil photo de votre téléphone :
+
+![QR code pour rejoindre le groupe WhatsApp des testeurs Android de moncycle.app](/images/news/whatsapp-android-group-qr.svg "xs")
 
 Si vous utilisez un iPhone et votre conjoint un téléphone Android, vous pouvez rejoindre les deux groupes: nous pourrons ainsi tester les deux versions en parallèle.
 
