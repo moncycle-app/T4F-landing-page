@@ -1,11 +1,13 @@
 // Checks the link preview tags of every HTML page in dist/ (run after `astro build`: `npm run test:og`).
 // Fails if a tag is missing, there is more than one og:image, a URL is not absolute HTTPS, or the image
 // is missing, not 1200×630, not the declared format, or 300 KB or more.
-import { readdir, readFile } from 'node:fs/promises';
+// HTML files copied as-is from public/ (e.g. a search engine's site verification file) are not pages: skipped.
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
+const pub = new URL('../public/', import.meta.url).pathname;
 const site = 'https://tech4fertility.org';
 const MAX_BYTES = 300 * 1024;
 
@@ -60,8 +62,15 @@ async function checkImage(url, type) {
   return checkedImages.get(key);
 }
 
+/** True when dist/<file> is a verbatim copy of public/<file>, not a page built by Astro */
+const fromPublic = (file) => access(join(pub, file.slice(dist.length))).then(() => true, () => false);
+
 let failures = 0;
-const files = (await htmlFiles(dist)).sort();
+const files = [];
+for (const file of (await htmlFiles(dist)).sort()) {
+  if (await fromPublic(file)) console.log(`- ${file.slice(dist.length - 1)}  (copied from public/, not a page: skipped)`);
+  else files.push(file);
+}
 for (const file of files) {
   const tags = metaTags(await readFile(file, 'utf8'));
   const values = (key) => tags.filter(([k]) => k === key).map(([, v]) => v);

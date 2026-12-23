@@ -88,6 +88,8 @@ social networks, which cache previews by URL, fetch the new one.
 
 `npm run build` ends with `npm run test:og` (`scripts/test-og.mjs`), which fails if a page in `dist/` has a missing tag,
 several `og:image`, a non-HTTPS URL, or an image that is missing, not 1200×630, not a JPEG, or 300 KB or more.
+HTML files copied as-is from `public/` are not pages and are skipped — e.g. `public/google0a414705a1de72f3.html`,
+the Google Search Console site verification file: keep its name and content byte for byte (no trailing newline).
 
 After deploying, refresh the cached previews with Facebook's Sharing Debugger ("Scrape Again") and LinkedIn's
 Post Inspector; test WhatsApp, iMessage, Signal and Telegram with a parameter appended to the link (`?v=2`).
